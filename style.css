@@ -1,12 +1,68 @@
-body{font-family:'Comic Sans MS',Arial,sans-serif;background:linear-gradient(#0b3d2e,#164e3a);color:#fff;margin:0;padding:20px;text-align:center}
-h1{font-size:2.2em;margin-top:10px}
-.card{background:#fff;color:#222;border-radius:20px;max-width:600px;margin:20px auto;padding:25px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
-.card h2{color:#c0392b}
-.big{font-size:1.4em;line-height:1.5}
-.reponse{display:none;margin-top:15px;padding:15px;background:#fff3cd;border-radius:12px;font-weight:bold}
-button{background:#c0392b;color:#fff;border:none;border-radius:12px;padding:12px 22px;font-size:1.1em;cursor:pointer;margin-top:10px}
-button:hover{background:#e74c3c}
-a{color:#c0392b;font-weight:bold}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:10px;max-width:600px;margin:20px auto}
-.grid a{background:#c0392b;color:#fff;padding:15px 0;border-radius:12px;text-decoration:none;font-size:1.3em}
-nav{margin-top:20px}
+/* Calendrier de Mattis */
+:root{
+  --sapin:#0b3d2e;--sapin-clair:#164e3a;--rouge:#c0392b;--rouge-ombre:#8e2a1f;--or:#f1c40f;--texte:#222;
+  /* une couleur par type de jour (contraste suffisant sur fond blanc) */
+  --blague:#b9530a;--calcul:#1f6fa8;--surprise:#8e44ad;--farce:#1e8449;--astuce:#9a6b00;--verrou:#6b7778
+}
+*{box-sizing:border-box}
+body{font-family:'Fredoka','Comic Sans MS',Arial,sans-serif;background:linear-gradient(var(--sapin),var(--sapin-clair)) fixed;min-height:100vh;color:#fff;margin:0;padding:20px 16px 40px;text-align:center;overflow-x:hidden}
+h1{position:relative;z-index:1;font-size:clamp(1.6em,7vw,2.2em);font-weight:700;margin:10px 0;text-shadow:0 3px 0 rgba(0,0,0,.3)}
+.big{font-size:1.3em;line-height:1.5}
+body>.big{position:relative;z-index:1}
+
+/* Carte du jour, avec sa mascotte animée */
+.card{position:relative;z-index:1;background:#fff;color:var(--texte);border-radius:24px;max-width:600px;margin:55px auto 20px;padding:50px 25px 25px;box-shadow:0 6px 20px rgba(0,0,0,.4);border-top:10px solid var(--type,var(--rouge));animation:apparition .6s ease-out both}
+.card h2{color:var(--type,var(--rouge));font-size:1.5em;margin:0 0 10px}
+.card::before,.card img.mascotte{position:absolute;top:-45px;left:50%;width:84px;height:84px;margin-left:-42px;background:#fff;border-radius:50%;border:5px solid var(--type,var(--rouge));box-shadow:0 4px 10px rgba(0,0,0,.3);animation:rebond 2s ease-in-out infinite}
+.card::before{content:var(--mascotte,'🎄');font-size:46px;line-height:74px}
+.card img.mascotte{object-fit:cover}
+.card:has(img.mascotte)::before{display:none}
+.blague{--type:var(--blague);--mascotte:'😂'}
+.calcul{--type:var(--calcul);--mascotte:'🧮'}
+.surprise{--type:var(--surprise);--mascotte:'🎁'}
+.farce{--type:var(--farce);--mascotte:'🧝'}
+.astuce{--type:var(--astuce);--mascotte:'💡'}
+.final{--type:var(--rouge);--mascotte:'🎅'}
+.verrouillee{--type:var(--verrou);--mascotte:'🔒'}
+.card a{color:var(--type,var(--rouge));font-weight:600}
+
+/* Bouton « Voir la réponse » */
+.reponse{margin-top:15px}
+.reponse summary{display:inline-block;list-style:none;background:var(--rouge);color:#fff;border-radius:999px;padding:14px 26px;min-height:52px;font-size:1.2em;font-weight:600;cursor:pointer;box-shadow:0 4px 0 var(--rouge-ombre);user-select:none}
+.reponse summary::-webkit-details-marker{display:none}
+.reponse summary:active{transform:translateY(3px);box-shadow:0 1px 0 var(--rouge-ombre)}
+.reponse[open] summary{background:var(--verrou);box-shadow:0 4px 0 #4d5657}
+.reponse p{margin:15px 0 0;padding:15px;background:#fff3cd;border-radius:14px;font-weight:600;font-size:1.25em;animation:ouverture .5s cubic-bezier(.3,1.6,.5,1) both}
+
+/* Navigation : de gros boutons faciles à toucher */
+nav{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:600px;margin:25px auto 0}
+nav a{display:inline-flex;align-items:center;min-height:52px;padding:12px 20px;border-radius:999px;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.45);color:#fff;font-weight:600;font-size:1.1em;text-decoration:none}
+nav a.suivant{background:var(--rouge);border-color:var(--rouge);box-shadow:0 4px 0 var(--rouge-ombre)}
+.reponse summary:focus-visible,nav a:focus-visible,.grid a:focus-visible{outline:4px solid var(--or);outline-offset:3px}
+
+/* Accueil : les cases-cadeaux */
+.grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:14px;max-width:600px;margin:25px auto}
+.grid a{--boite:var(--rouge);position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:14px;text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.35);
+  background:linear-gradient(90deg,transparent 43%,var(--or) 43% 57%,transparent 57%),linear-gradient(transparent 43%,var(--or) 43% 57%,transparent 57%),var(--boite)}
+.grid a:nth-child(3n+2){--boite:#1e8449}
+.grid a:nth-child(3n){--boite:#8e44ad}
+.grid a span{display:flex;align-items:center;justify-content:center;width:1.8em;height:1.8em;border-radius:50%;background:#fff;color:var(--texte);font-size:1.4em;font-weight:700;box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.grid a.aujourdhui{animation:pulse 1.4s ease-in-out infinite;outline:4px solid var(--or);outline-offset:2px}
+.grid a.ouvert::after{content:'✓';position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;background:#2ecc71;color:#fff;font-weight:700;line-height:28px;box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.grid a.verrouille{filter:grayscale(.85);opacity:.55;cursor:not-allowed}
+.grid a.verrouille::after{content:'🔒';position:absolute;top:-8px;right:-6px;font-size:1.1em}
+.grid a.secoue{animation:secoue .4s}
+
+/* Neige et confettis */
+.neige{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.neige span{position:absolute;top:-2em;color:#fff;animation:chute linear infinite}
+.confetti{position:fixed;left:50%;top:40%;width:10px;height:14px;border-radius:2px;pointer-events:none;z-index:10}
+
+@keyframes apparition{from{opacity:0;transform:translateY(20px) scale(.95)}}
+@keyframes rebond{50%{transform:translateY(-8px) rotate(-6deg)}}
+@keyframes ouverture{from{opacity:0;transform:scale(.5)}}
+@keyframes pulse{50%{transform:scale(1.08)}}
+@keyframes secoue{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes chute{50%{transform:translate(30px,55vh)}to{transform:translate(-10px,110vh)}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
